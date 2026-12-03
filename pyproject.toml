@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twosided"
+version = "0.0.1"
+description = "Certified two-sided bounds and surrogates for ion transport in battery electrode microstructures"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Julius Störk" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+label = ["torch", "taufactor"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
